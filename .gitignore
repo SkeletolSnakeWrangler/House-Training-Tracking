@@ -1,0 +1,116 @@
+# .NET build output
+bin/
+obj/
+out/
+
+# Visual Studio files
+.vs/
+.vscode/
+*.user
+*.userosscache
+*.suo
+*.userprefs
+*.dbmdl
+*.dbproj.schemaview
+*.pfx
+*.publishsettings
+*.pubxml
+*.pubxml.user
+orleans.codegen.cs
+nCrunchTemp_*
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+# .NET Core
+project.lock.json
+project.fragment.lock.json
+artifacts/
+
+# Visual Studio for Mac
+.idea/
+.vscode/
+*.sln.iml
+
+# Rider
+.idea/
+*.sln.iml
+*.csproj.user
+
+# User-specific files
+*.rsuser
+*.swp
+*.*swp
+
+# NuGet packages
+*.nupkg
+*.snupkg
+# The packages folder can be ignored because of Package Restore
+**/[Pp]ackages/*
+# except build/, which is used as an MSBuild target.
+!**/[Pp]ackages/build/
+
+# Local development settings
+appsettings.Local.json
+*.local.json
+
+# Docker
+.dockerignore
+*.env
+
+# Secrets and authentication
+*.key
+*.pem
+*.pfx
+*.cer
+**/secrets.json
+**/keys.json
+**/credentials.json
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+
+# Test Results
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+TestResults/
+coverage/
+coverage.json
+coverage.info
+coverage.xml
+
+# Database
+*.mdf
+*.ldf
+*.ndf
+*.sqlite
+*.sqlite3
+
+# Temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# SQLite temporary files
+*.db-shm
+*.db-wal
+
+# Misc
+BUILD/
+RPMS/
+training.db
+/Data/forTrainingApp.csv

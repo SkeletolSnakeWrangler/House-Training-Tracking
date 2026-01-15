@@ -1,0 +1,130 @@
+stages:
+  - lint
+  - package-rpm
+  - containerize
+  - push-artifacts
+  - deploy
+  - rollback
+
+variables:
+  PACKAGE_NAME: house-training-tracking
+  IMAGE_TAG: ${CI_COMMIT_TAG}
+  REGISTRY_DOMAIN: gitlab.lis.state.oh.us:5555/house-of-representatives
+  IMAGE_NAME: $CI_REGISTRY_IMAGE
+  ARTIFACTORY_URL: $ARTIFACTORY_REPO
+
+lint:
+  stage: lint
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  before_script:
+    - apt-get update && apt-get install -y make
+    - dotnet restore house-training-tracking.sln
+  script:
+    - make lint
+
+Deploy to Test:
+  extends: .deploy_on_prem_no_container
+
+Deploy to Prod:
+  extends: .deploy_on_prem_no_container
+
+Package RPM:
+  stage: package-rpm
+  image: registry.access.redhat.com/ubi9/ubi
+  script:
+    - dnf install -y git rpm-build rpmdevtools rpmlint podman
+    - mkdir -p $(pwd)/rpmbuild/SPECS/
+    - cp house-training-tracking.spec $(pwd)/rpmbuild/SPECS/
+    - 'sed -i "s/{{username}}.*/${REGISTRY_USER}/" $(pwd)/rpmbuild/SPECS/house-training-tracking.spec'
+    - 'sed -i "s/{{password}}.*/${REGISTRY_PASSWORD}/" $(pwd)/rpmbuild/SPECS/house-training-tracking.spec'
+    - rpmbuild --define "dist .el9_5" --define "_topdir $(pwd)" --define "_rpmdir $CI_PROJECT_DIR/rpms" -bb $(pwd)/rpmbuild/SPECS/house-training-tracking.spec
+
+  artifacts:
+    paths:
+      - rpms/noarch/*.rpm
+
+Release Container:
+  stage: containerize
+  image: quay.io/podman/stable
+  needs:
+    - job: Package RPM
+      artifacts: false
+  script:
+    - echo "image_name= ${IMAGE_NAME}"
+    - echo "image_tag= ${IMAGE_TAG}"
+    - podman login -u ${REGISTRY_USER} -p ${REGISTRY_PASSWORD} ${REGISTRY_DOMAIN}
+    - podman build -t ${IMAGE_NAME}:${IMAGE_TAG} -f Containerfile .
+    - podman push ${IMAGE_NAME}:${IMAGE_TAG}
+  rules:
+    - if: $CI_COMMIT_TAG
+
+Release Artifacts:
+  stage: push-artifacts
+  image: curlimages/curl:latest
+  needs:
+    - job: Package RPM
+      artifacts: true
+    - job: Release Container
+      artifacts: false
+  script:
+    - echo "ArtifactoryUrl=${ARTIFACTORY_URL}"
+    - RPM_FILE=$(find . -name "*.rpm" | head -1)
+    - echo "${ARTIFACTORY_URL}$(basename ${RPM_FILE})"
+    - MD5_SUM=$(md5sum $RPM_FILE | awk '{ print $1 }')
+    - SHA1_SUM=$(sha1sum $RPM_FILE | awk '{ print $1 }')
+    - SHA256_SUM=$(sha256sum $RPM_FILE | awk '{ print $1 }')
+    - 'curl -s -X PUT --header "Authorization: Bearer ${ARTIFACTORY_DEPLOY_TOKEN}" --header "X-Checksum-MD5:${MD5_SUM}" --header "X-Checksum-Sha1:${SHA1_SUM}" --header "X-Checksum-Sha256:${SHA256_SUM}" --data-binary @${RPM_FILE} https://artifactory.lis.state.oh.us/artifactory/house-rpms/`basename ${RPM_FILE}`'
+  artifacts:
+    paths:
+      - rpms/noarch/*.rpm
+  rules:
+    - if: $CI_COMMIT_TAG
+
+workflow:
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == "main"
+    - if: $CI_MERGE_REQUEST_ID
+
+.deploy_on_prem:
+  stage: deploy
+  image: finalgene/openssh:latest
+  needs:
+    - job: Release Artifacts
+      artifacts: false
+    - job: Release Container
+      artifacts: false
+  when: manual
+  rules:
+    - if: $CI_COMMIT_TAG
+  before_script:
+    - if [ -z "$SSH_PRIVATE_KEY" ]; then echo "SSH_PRIVATE_KEY not set"; exit 1; fi
+    - if [ -z "$SERVER_NAME" ]; then echo "SERVER_NAME not set"; exit 1; fi
+    - if [ -z "$PACKAGE_NAME" ]; then echo "PACKAGE_NAME not set"; exit 1; fi
+    - if [ -z "$ENVIRONMENT_URL" ]; then echo "ENVIRONMENT_URL not set"; exit 1; fi
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -t rsa,ed25519 ${SERVER_NAME} >> ~/.ssh/known_hosts
+    - chmod 644 ~/.ssh/known_hosts
+  script:
+    - ssh gitlab-ci@${SERVER_NAME} "sudo dnf list installed | grep ${PACKAGE_NAME} | sed -n 's/.*noarch[[:space:]]\+\([0-9][^[:space:]]*\).*/\1/p'" > rollback-version
+    - ssh gitlab-ci@${SERVER_NAME} "sudo dnf -y install --refresh ${PACKAGE_NAME}-${CI_COMMIT_TAG}"
+  artifacts:
+    paths:
+      - rollback-version
+
+Deploy to Test:
+  extends: .deploy_on_prem
+  environment:
+    name: Test
+    url: $ENVIRONMENT_URL
+    deployment_tier: testing
+
+Deploy to Prod:
+  extends: .deploy_on_prem
+  environment:
+    name: Prod
+    url: $ENVIRONMENT_URL
+    deployment_tier: production

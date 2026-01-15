@@ -1,0 +1,6 @@
+@house_training_tracking_HostAddress = http://localhost:5294
+
+GET {{house_training_tracking_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

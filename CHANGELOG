@@ -1,0 +1,77 @@
+1.0.6
+-----
+-Fixed Bug on the logn screen that failed to display invalid username or password message
+-Added a way for an admin user to edit user data such as badge Id, Name, Email, isEnrolled, Job Title,and Party
+-Made a drop down list for Job Titles on the add new trainee menu
+
+1.0.7
+-----
+-Updated the system to include a backup of the database that is backed up each week 
+-Removed .db from source files
+
+1.0.71
+------
+
+
+1.0.8
+-----
+Changed the requirements of the sign up to ensure it meets the requirements of the trainees expected sign up quota. (5 Optional went to 3 and 3 mandatory sessions went to 4.)
+
+1.0.81
+------
+Updated page header to make it better for any future trainings changes ("Select Dates/Times for Mandatory Trainings And Then 3 or more Optional Trainings")
+
+1.0.9
+-----
+Removed trainings removal restrictions for Admins
+
+1.0.91
+------
+Always fixing errors still, this time with the removal process for admins to remove
+
+1.0.91
+------
+Changing the text on a page to match what they requested
+
+1.0.92
+------
+Final adjustments prior to releasing the link for the trainings sign up
+
+1.0.93
+------
+Adjusted email service controller to add recipients to TO field instead of BCC field
+
+1.0.99
+------
+Added the capability to add unenrolled trainees to trainings if you are an admin. As well as setting new rules for registration based on Job Title. Also fixed the filtering option on enrolled trainees
+that was added to only show enrolled folks and not everyone when a filter was applied. Fixed the email reminder message to have an accurate date and time stamp for when they needed to be signed up by.
+Also added an All section to the edit enrollments page so it didn't default to just enrolled people first.
+
+1.1.0
+-----
+Fixed a bug where if the admin signs up a trainee for trainings it would send the confirmation email to the admin rather than the trainee they are signing up for the trainings.
+Also added the option to add caps to any training. Added Capability for Admins to delete trainees from the edit enrolmments page. Update email service controller to send bulk emails from BCC rather than
+the TO field so we don't get a bunch of reply all emails in return. If a training is already over the limit and a cap is added to it the training will remove the most recent trainees to sign up for it
+first. When moving training times the trainees who already signed up for the training are not being moved with it.
+
+1.1.1
+-----
+This will be the Audit update, essentially we are going to pull records on every action taken by trainees to help us make sure we have the reciepts on everything. More specifically we will be able to see
+when a trainee signs up for training, when they move the time of their training or remove it. We will also track when they badge into and out of a training to keep track of that. This will also track admin
+actions to add an accountability system for each admin. Each action from every user will be reviewable on the audit page that was newly created in this update.
+Also added was the audit controller to help feed information into the audit page from end user actions.
+
+1.1.2
+-----
+Completed Audit Actions log to show detailed actions and user information regarding who completed the action, additionally set the House seal at the top of each page to reroute to the users initial page that they see when they login.
+Includes Trainee ID for each user action completed and admin name for each admin task completed.
+
+1.2.1 to 1.2.5
+--------------
+Throughout these tags Colton and Kyle were troubleshooting the production deployment of the WebAPI as it was having issues pulling up getting a 502 error. This error was resolved by 1.2.5 as it was a podman 
+authentication error which Colton and Kyle were looking into trying to prevent in the long run as well throughout these versions. 
+
+1.2.6
+-----
+In this version we have added the completed version of the new "Home" button on each page which would return each user to the appropriate home page url for them. Ideally by version 1.3 we would like to have
+this and the audit tracking polished to achieve exactly what we were hoping to and move on to other improvements in later versions
