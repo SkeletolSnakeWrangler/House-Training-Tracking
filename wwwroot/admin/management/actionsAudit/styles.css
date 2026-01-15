@@ -1,0 +1,57 @@
+﻿#audit-Buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin: 2em 0;
+}
+
+#traineeAudit, #adminAudit {
+    margin: auto;
+    padding: 1em 2em;
+    font-size: 1.1em;
+    cursor: pointer;
+}
+
+#auditTables {
+    margin-top: 2em;
+    display: flex;
+    flex-direction: column;
+    gap: 2em;
+    padding: 0 2em;
+}
+
+.audit-section h2 {
+    margin-bottom: 0.5em;
+}
+
+.audit-section table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #f9f9f9;
+}
+
+.audit-section th, .audit-section td {
+    border: 1px solid #ccc;
+    padding: 0.5em;
+    text-align: left;
+}
+
+.audit-section th {
+    background-color: #eee;
+}
+
+.audit-section td {
+    word-break: break-word;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,1px,1px);
+    white-space: nowrap;
+    border: 0;
+}

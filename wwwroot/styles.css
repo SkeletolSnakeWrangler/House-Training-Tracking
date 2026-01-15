@@ -1,0 +1,83 @@
+/*Universal Styles page for use for multiple pages*/
+html, body {
+    height:100%;
+    margin:0;
+}
+body {
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+#pgHeader {
+    height: 6em;
+    color: white;
+    background-color: #1f2c39;
+    padding-top:.5em;
+    padding-bottom:.5em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position:relative;
+}
+
+#pgHeader img{
+    padding: .2em;
+}
+
+#pgHeader h1{
+    font-size: 2em;
+    margin-left: .3em;
+}
+
+.version-info {
+    position: absolute;
+    top: 0.5em;
+    right: 1em;
+    font-size: 0.65em;
+    color: rgba(255, 255, 255, 0.4); /* Low visibility - white with transparency */
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.05em;
+    user-select: none; /* Prevents accidental selection */
+    pointer-events: none; /* Makes it non-interactive */
+    transition: opacity 0.3s ease;
+}
+
+/* Optional: Make it slightly more visible on hover of header */
+#pgHeader:hover .version-info {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+/* Responsive: hide on very small screens if needed */
+@media (max-width: 480px) {
+    .version-info {
+        font-size: 0.55em;
+        top: 0.3em;
+        right: 0.5em;
+    }
+}
+
+#footer {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    background-color: #1a252f;
+    color: white;
+    font-size: 1em;
+    padding: 1em;
+    margin-top: auto;
+    text-align: center;
+}
+
+#footer a {
+        color: lightblue;
+        text-decoration: underline;
+}
+
+#left, #right {
+    margin: 0;
+}

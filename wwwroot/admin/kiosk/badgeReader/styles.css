@@ -1,0 +1,153 @@
+﻿#checkinHeaderContainer {
+    display: flex;
+    flex-direction: column;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh; 
+    margin: 0;
+}
+
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+div.instructions{
+    padding-top:2em;
+}
+
+#badgeInput {
+    opacity: 0;
+    position: absolute;
+}
+
+#successMessage {
+    margin-top: 2rem;
+    font-size: 1.5rem;
+    color: green;
+    display: none;
+}
+
+.checked-in {
+    color: green;
+    padding: 0.5em;
+    margin-bottom: 0.3em;
+}
+
+.late-checkin {
+    color: orange;
+    padding: 0.5em;
+    margin-bottom: 0.3em;
+}
+
+.not-checked-in {
+    color: black;
+    padding: 0.5em;
+    margin-bottom: 0.3em;
+}
+
+.checked-out {
+    color: black !important;
+}
+
+#expectedTraineesContainer {
+    flex:1;
+}
+
+#expectedTraineesList {
+    list-style: none;
+    column-count: 3; 
+    column-gap: 2em;
+    padding: 0;
+    margin: 2em auto;
+    max-width: 90%;
+    text-align: left;
+}
+
+ul#expectedTraineesList {
+    list-style: none;
+}
+
+#expectedTraineesList li {
+    padding: 0.3em 0;
+    break-inside: avoid; 
+}
+
+
+ul#unregisteredList {
+    list-style: none;
+}
+
+
+#footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1a252f;
+    color: white;
+    font-size: 0.9em;
+    padding: 1em;
+    flex-wrap: wrap;
+    gap: 1em;
+}
+
+#footer-left,
+#footer-center,
+#footer-right {
+    flex: 1;
+    min-width: 250px;
+}
+
+#footer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom:7em;
+}
+
+#footer-left,
+#footer-right {
+    
+}
+
+#footer a {
+    color: lightblue;
+    text-decoration: underline;
+}
+
+.manual-checkin {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.manual-checkin input,
+.manual-checkin button {
+    width: 100%;
+    max-width: 300px;
+    padding: 0.5rem;
+    font-size: 1rem;
+}
+
+.manual-checkout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.manual-checkout button {
+     margin-top:0.5em;
+     width: 100%;
+     max-width: 300px;
+     padding: 0.5rem;
+     font-size: 1rem;
+}

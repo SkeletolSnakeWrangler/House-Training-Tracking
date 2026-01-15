@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Enrollments</title>
+    <link href="../../../../favicon.ico" type="image/x-icon" rel="icon" />
+    <link href="../../../../styles.css" rel="stylesheet" />
+    <link href="./styles.css" rel="stylesheet" />
+    <script src="app.js"></script>
+    <script src="../Assets/versionDisplay.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="#" id="homeLink" title="Return to Home">
+            <img id="seal" src="../../../../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+        </a>
+        <h1>Ohio House of Representatives Summer Training Signup</h1>
+        <span class="version-info"></span>
+    </div>
+
+    <div class="filters-container">
+        <label>
+            Search by Name or Email:
+            <input type="text" id="searchInput" placeholder="e.g. first or first.last" />
+        </label>
+
+        <div id="filter-row">
+
+            <label>
+                Filter by Enrollment Status
+                <select id="filterEnrollment">
+                    <option value="">--All--</option>
+                    <option value="1">Enrollment Completed</option>
+                    <option value="0">Incomplete Enrollment</option>
+                </select>
+            </label>
+
+            <label>
+                Filter by Party:
+                <select id="filterParty">
+                    <option value="">--All--</option>
+                    <option value="Democrat">Democrat</option>
+                    <option value="Republican">Republican</option>
+                </select>
+            </label>
+
+            <label>
+                Filter by Job Title:
+                <select id="filterJobTitle">
+                    <option value="">--All--</option>
+                </select>
+            </label>
+        </div>
+
+        <div class="buttons">
+            <button id="applyFilters">Apply Filters</button>
+        </div>
+    </div>
+
+    <div id="TraineeTable">
+        <!--Need to add the list of all the trainees with an ideal table format-->
+        <table>
+            <thead>
+                <tr>
+                    <th>Badge ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Is Enrolled</th>
+                    <th>Job Title</th>
+                    <th>Party</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+
+    <div id="footer">
+        <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+        <p id="right">If you find any errors, please contact the HelpDesk at (614) 466-9512 or at <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a></p>
+    </div>
+
+</body>
+</html>

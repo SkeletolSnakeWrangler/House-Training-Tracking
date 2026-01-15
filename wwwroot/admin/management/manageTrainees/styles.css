@@ -1,0 +1,139 @@
+﻿body {
+    background-color: #f9f9f9;
+    color: #333;
+    margin: 0;
+}
+
+h2, h3 {
+    text-align: center;
+    color: #2c3e50;
+    margin-bottom: 1em;
+}
+
+.filters-container {
+    max-width: 700px;
+    margin: 2em auto;
+    text-align: center;
+}
+
+    .filters-container label {
+        display: block;
+        margin-bottom: 1em;
+        font-weight: bold;
+    }
+
+    .filters-container input,
+    .filters-container select {
+        padding: 0.5em;
+        margin-top: 0.25em;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1em;
+        width: 100%;
+        max-width: 300px;
+    }
+
+.filter-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    flex-wrap: wrap;
+    margin-bottom: 1.5em;
+}
+
+div.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 1em; 
+    flex-wrap: wrap;
+    margin:0.50em;
+}
+
+div > button {
+    margin: 0;
+    padding: 0.6em 1.2em;
+    font-size: 1em;
+    background-color: #1f2c39;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+    div > button:hover {
+        background-color: #1a65c0;
+    }
+
+#traineeList {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1em;
+    padding: 0;
+    margin-top: 2em;
+    list-style: none;
+}
+
+    #traineeList li {
+        margin: 0;
+        padding: 0.75em 1.2em;
+        background-color: #fff;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    #traineeList a {
+        text-decoration: none;
+        color: #1f2c39;
+        font-weight: bold;
+    }
+
+        #traineeList a:hover {
+            text-decoration: underline;
+        }
+
+
+#newTraineeFormContainer {
+    display:none;
+    max-width: 500px;
+    margin: 2em auto;
+    padding: 1.5em;
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+    #newTraineeFormContainer label {
+        display: block;
+        margin: 0.5em 0;
+        font-weight: 500;
+    }
+
+    #newTraineeFormContainer input,
+    #newTraineeFormContainer select {
+        width: 100%;
+        padding: 0.5em;
+        margin-top: 0.25em;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        box-sizing: border-box;
+    }
+
+#submitNewTrainee {
+    width: 100%;
+    margin-top: 1em;
+    background-color: #f5003b;
+}
+
+    #submitNewTrainee:hover {
+        background-color: #b3052f;
+    }
+
+#traineeSubmitMsg {
+    margin-top: 1em;
+    text-align: center;
+    font-weight: bold;
+}

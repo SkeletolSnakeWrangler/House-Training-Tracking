@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Trainings</title>
+    <link href="../../../favicon.ico" type="image/x-icon" rel="icon" />
+    <link href="./styles.css" rel="stylesheet" />
+    <link href="../../../styles.css" rel="stylesheet" />
+    <script src="app.js" defer></script>
+    <script src="../Assets/versionDisplay.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="#" id="homeLink" title="Return to Home">
+            <img id="seal" alt="The Ohio House of Representatives Seal" width="60" height="60" src="../../../login/ClassicSeal.png" />
+        </a>
+        <h1>Ohio House of Representatives Summer Training Signup</h1>
+        <span class="version-info"></span>
+    </div>
+
+    
+
+    <div id="mandatorySection">
+        <div id="addMandatoryTrn">
+            <h3>Add New Mandatory Training Session</h3>
+            <select id="mandatoryTypeDropdown"></select>
+            <input type="datetime-local" id="newStartDate">
+            <input type="datetime-local" id="newEndDate">
+            <button id="addMandatorySessionBtn">Add Session</button>
+        </div>
+
+        <div id="mandatorySessionList">
+            <h3>Current Mandatory Sessions, Click Session to remove it</h3>
+            <table id="mandatoryTable">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Start</th>
+                        <th>End</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="addTrnButton">
+        <button id="addBtn">Add Training</button>
+    </div>
+
+    <div id="TrainingTable">
+        <table border="1" id="trainingTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Description</th>
+                    <th>Start</th>
+                    <th>End</th>
+                    <th>Location</th>
+                    <th>Max Capacity</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div id="footer">
+        <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+        <p id="right">If you find any errors, please contact the HelpDesk at (614) 466-9512 or at <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a></p>
+    </div>
+</body>
+</html>

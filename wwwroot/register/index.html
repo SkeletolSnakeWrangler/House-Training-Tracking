@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="tabView">
+        Registration
+    </title>
+    <link href="../favicon.ico" type="image/x-icon" rel="icon" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="/css/whats-new-modal.css" />
+    <script src="/js/version-display.js" defer></script>
+    <script src="/js/whats-new-modal.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="/home/index.html" id="homeLink" title="Return to Home">
+            <img src="../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+        </a>
+        <h2>Select Dates/Times for Mandatory Trainings And 3 Or More Additional Trainings</h2>
+        <span class="version-info"></span>
+    </div>
+    <div>
+        <form id="registrationForm">
+            <!-- Placeholder for dynamically loaded trainings -->
+            <div id="trainingList"></div>
+
+            <br />
+            <button id="submit"><p>Submit</p></button>
+            <br />
+        </form>
+    </div>
+
+    <div id="errorModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close-button" id="closeModal">&times;</span>
+            <p id="modalErrorText"></p>
+        </div>
+    </div>
+
+
+    <div id="footer">
+        <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+        <p id="right">If you see any errors please contact <a href="mailto:Trainings@ohiohouse.gov">Trainings@ohiohouse.gov</a></p>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,13 @@
+﻿#admin-Buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+    margin: 2em 0;
+}
+
+#ManageTrn, #ManageUsers, #KioskMde, #BcktoLogin, #Audit {
+    margin: auto;
+    padding: 1em 2em;
+    font-size: 1.1em;
+    cursor: pointer;
+}

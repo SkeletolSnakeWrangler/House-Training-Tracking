@@ -1,0 +1,42 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--This page is the confirmation page for regular users who login and sign up for trainings-->
+    <!--It will display after they have completed signing up-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmation</title>
+    <link href="../favicon.ico" type="image/x-icon" rel="icon" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="../Assets/whatsNewModal.css" />
+    <script src="../Assets/versionDisplay.js" defer></script>
+    <script src="../Assets/whatsNewModal.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="/home/index.html" id="homeLink" title="Return to Home">
+            <img id="seal" src="../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+        </a>
+        <h1>Ohio House of Representatives Summer Training Signup</h1>
+        <span class="version-info"></span>
+    </div>
+
+    <div class="confirmation-header">
+        <h2>You have signed up for the following trainings:</h2>
+    </div>
+    <div>
+        <!--This where the trainings will be loaded into the screen from the SQLite database-->
+        <ul id="trainingList"></ul>
+    </div>
+
+    <div id="footer">
+        <p>If these selections are not correct, please reach out to <a href="mailto:Trainings@ohiohouse.gov">Trainings@OhioHouse.gov</a> to have them corrected.</p>
+        <p>You will receive a confirmation email with the trainings, date, and times selected. </p>
+        <button id="RetrnToLog">Return To Login</button>
+        <p id="copyRight">Copyright © The Ohio House of Representatives 2025</p>
+    </div>
+</body>
+</html>

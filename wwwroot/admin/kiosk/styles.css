@@ -1,0 +1,89 @@
+﻿html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    font-family: sans-serif;
+}
+
+#wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+#pgHeader {
+    height: 6em;
+    background-color: #1f2c39;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5em;
+}
+
+#pgHeader h1 {
+    font-size: 1.5em;
+    margin-left: 0.5em;
+}
+
+#instrAndButton {
+    padding: 2em 1em 1em 1em;
+    text-align: center;
+}
+
+#instrAndButton h2 {
+    margin-bottom: 1em;
+}
+
+#instrAndButton button {
+    padding: 0.6em 1.5em;
+    font-size: 1em;
+    background-color: #e4e4e4;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+#trainingContainer {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    padding: 1em;
+}
+
+#trainingList.trainingform {
+    width: 90%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+}
+
+.trainingform button {
+    padding: 1em;
+    font-size: 1.1em;
+    border: 1px solid #ccc;
+    background-color: #f1f1f1;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+    transition: background-color 0.3s ease;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.trainingform button:hover {
+    background-color: #e0e0e0;
+}
+
+.trainingform button.selected {
+    background-color: #4CAF50;
+    color: white;
+}

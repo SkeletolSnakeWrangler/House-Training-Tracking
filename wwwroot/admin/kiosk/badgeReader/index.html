@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--Now that we have selected a training this is the kiosk page, it will allow users to scan their badge to check in-->
+    <!--This page will change many attributes within the database that will indicate that they were present on the dat of the training-->
+    <meta charset="UTF-8">
+    <title>Badge Reader</title>
+    <script src="onscan.js"></script>
+    <link href="../../../favicon.ico" type="image/x-icon" rel="icon" />
+    <link href="../../../styles.css" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+    <script src="app.js"></script>
+    <link rel="stylesheet" href="/css/whats-new-modal.css" />
+    <script src="/js/version-display.js" defer></script>
+    <script src="/js/whats-new-modal.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="#" id="homeLink" title="Return to Home">
+            <img id="seal" src="../../../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+        </a>
+        <h1>Ohio House of Representatives Summer Training Signup</h1>
+        <span class="version-info"></span>
+    </div>
+
+    <!-- Hidden input field for badge scans -->
+    <input type="text" id="badgeInput" autofocus>
+
+    <!-- Show scan badge to check in -->
+    <div class="instructions">
+        <label>Please scan badge to check in.<br>If they don't have their badge manual check-in is below</label>
+    </div>
+
+    <!-- Success message container -->
+    <div id="successMessage"></div>
+
+    <!-- Displays expected attendees on page -->
+    <div id="expectedTraineesContainer">
+        <h2>Expected Attendees</h2>
+        <ul id="expectedTraineesList"></ul>
+        <div id="unregisteredContainer">
+            <h2>Unregistered / Late Check-Ins</h2>
+            <ul id="unregisteredList"></ul>
+        </div>
+
+    </div>
+
+    <p id="checkoutStatusLabel" style="text-align:center; font-weight:bold; color:#555;"></p>
+
+    <div id="footer">
+        <div id="footer-left">
+            <p>Copyright © The Ohio House of Representatives 2025</p>
+        </div>
+
+        <div id="footer-center">
+            <div class="manual-checkin">
+                <label for="usernameInput">Manual Check-In (Username):</label>
+                <input type="text" id="usernameInput" placeholder="e.g., john.doe">
+                <button onclick="manualCheckIn()">Check In</button>
+            </div>
+            <div class="manual-checkout">
+                <button onclick="manualCheckOut()">Check Out</button>
+            </div>
+        </div>
+
+        <div id="footer-right">
+            <p>If you see any errors, please contact the HelpDesk at (614) 466-9512 or at <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a></p>
+        </div>
+    </div>
+</body>
+</html>

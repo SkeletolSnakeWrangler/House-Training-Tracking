@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--This is not the kiosk page this page is needed prior to the Kiosk page to determine which training users need to sign in for-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Training Tracker</title>
+    <link href="../../favicon.ico" type="image/x-icon" rel="icon" />
+    <link href="../../styles.css" rel="stylesheet" />
+    <link href="styles.css" rel="stylesheet" />
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="../Assets/whatsNewModal.css" />
+    <script src="../Assets/versionDisplay.js" defer></script>
+    <script src="../Assets/whatsNewModal.js" defer></script>
+</head>
+<body>
+    <div id="wrapper">
+        <!--Header and Ohio House Seal line-->
+        <div id="pgHeader">
+            <a href="#" id="homeLink" title="Return to Home">
+                <img id="seal" alt="The Ohio House of Representatives Seal" width="60" height="60" src="../../login/ClassicSeal.png " />
+            </a>
+            <h1>Ohio House of Representatives Summer Training Signup</h1>
+            <span class="version-info"></span>
+        </div>
+
+        <div id="instrAndButton">
+            <h2>Please select the training you would like to check people in for:</h2>
+            <button id="signMyselfUp">Sign Myself Up</button>
+
+            <!-- Inserted Toggle -->
+            <div id="checkoutToggleContainer" style="margin-top: 1em; text-align: center;">
+                <label for="toggleCheckout">Enable Badge Check-Out:</label>
+                <input type="checkbox" id="toggleCheckout">
+            </div>
+        </div>
+
+        <div id="trainingContainer">
+            <div class="trainingform" id="trainingList"></div>
+        </div>
+
+        <div id="footer">
+            <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+            <p id="right">If you see any errors, please contact the HelpDesk at (614) 466-9512 or at <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a></p>
+        </div>
+    </div>
+</body>
+</html>

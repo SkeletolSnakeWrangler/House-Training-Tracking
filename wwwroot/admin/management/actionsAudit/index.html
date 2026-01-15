@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Auditing</title>
+    <link href="../../../favicon.ico" type="image/x-icon" rel="icon" />
+    <link href="../../../styles.css" rel="stylesheet" />
+    <link href="./styles.css" rel="stylesheet" />
+    <script src="./app.js" defer></script>
+    <script src="../Assets/versionDisplay.js" defer></script>
+</head>
+<body>
+    <!--Header and Ohio House Seal line-->
+    <div id="pgHeader">
+        <a href="#" id="homeLink" title="Return to Home">
+            <img id="seal" src="../../../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+        </a>
+        <h1>Ohio House of Representatives Summer Training Signup</h1>
+        <span class="version-info"></span>
+    </div>
+
+    <div id="audit-Buttons">
+        <button id="traineeAudit" aria-label="Export trainee audit CSV">Trainee Audit Export</button>
+        <button id="adminAudit" aria-label="Export admin audit CSV">Admin Audit Export</button>
+    </div>
+
+    <div id="auditTables">
+        <div class="audit-section">
+            <h2>Recent Trainee Actions</h2>
+            <table id="traineeAuditTable">
+                <caption class="sr-only">Recent trainee actions</caption>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <div class="audit-section">
+            <h2>Recent Admin Actions</h2>
+            <table id="adminAuditTable">
+                <caption class="sr-only">Recent admin actions</caption>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Details</th>
+                        <th>Timestamp</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div id="footer">
+        <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+        <p id="right">
+            If you find any errors, please contact the HelpDesk at (614) 466-9512 or at
+            <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a>
+        </p>
+    </div>
+</body>
+</html>

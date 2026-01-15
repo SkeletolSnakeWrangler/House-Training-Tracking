@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--Some Notes in this will start/end with ** ignore these because I am learning as I go-->
+
+<!--**The head section will include information that typically include stuff the web user can't see except for the title which is displayed on the browser tab**'-->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="tabView">
+        Login
+    </title>
+    <link href="/favicon.ico" type="image/x-icon" rel="icon" />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/x-icon" href="../favicon.ico">
+    <script src="app.js" defer></script>
+</head>
+
+<!--**The body will include the majority of content and can even include Javascript as logic for some of the HTML**-->
+<body>
+    <div id="wrapper">
+        <!--Header and Ohio House Seal line-->
+        <div id="pgHeader">
+            <img id="seal" src="../login/ClassicSeal.png" alt="The Ohio House of Representatives Seal" width="60" height="60" />
+            <h1>Ohio House of Representatives Summer Training Signup</h1>
+        </div>
+
+        <!--Error message that is shown only if the script fails-->
+        <p id="errorMsg"></p>
+
+        <!--Controls the Username and Password and submit button-->
+        <div id="login">
+            <form action="/api/login" method="post">
+                <label class="login" for="username">
+                    Username:
+                    <input type="text" name="username" placeholder="FirstName.LastName" required>
+                </label>
+                <label class="login" for="password">
+                    Password:
+                    <input type="password" name="password" required>
+                </label>
+
+                <!--Submit Button Code-->
+                <button id="submit">Submit</button>
+            </form>
+        </div>
+
+        <!--Footer Optional for each page but best to have on this page-->
+        <div id="footer">
+            <p id="left">Copyright © The Ohio House of Representatives 2025</p>
+            <p id="right">If you are unable to login, please contact the HelpDesk at (614) 466-9512 or at <a href="mailto:helpdesk@ohiohouse.gov">Helpdesk@ohiohouse.gov</a></p>
+        </div>
+    </div>
+</body>
+</html>

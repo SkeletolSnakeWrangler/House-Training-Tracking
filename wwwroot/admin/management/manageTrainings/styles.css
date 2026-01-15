@@ -1,0 +1,188 @@
+﻿body {
+    margin: 0;
+    background-color: #f9f9f9;
+    color: #333;
+}
+
+h3 {
+    text-align: center;
+    color: #2c3e50;
+}
+
+#addTrnButton,
+#addMandatoryTrn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding:.75em;
+    gap: 1em;
+}
+
+    #addMandatoryTrn input[type="text"],
+    #addMandatoryTrn select,
+    #addMandatoryTrn .training-name-display {
+        max-width: 100%;
+        word-wrap: break-word;
+        white-space: normal;
+        overflow-wrap: break-word;
+        overflow-x: auto;
+        box-sizing: border-box;
+    }
+
+
+    #addMandatoryTrn button,
+    #addTrnButton button,
+    #trainingTable button {
+        padding: 0.5em 1em;
+        margin: 0.2em;
+        font-size: 0.95em;
+        background-color: #1f2c39;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+#addMandatoryTrn button:hover,
+#addTrnButton button:hover,
+#trainingTable button:hover {
+     background-color: #1a65c0;
+}
+
+#mandatorySection {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2em;
+    margin: 2em;
+}
+
+#addMandatoryTrn {
+    flex: 1;
+    max-width: 375px;
+    background: #fff;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+#mandatorySessionList {
+    flex: 2;
+    background: #fff;
+    padding: 1em;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#mandatoryTable {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    #mandatoryTable th, #mandatoryTable td {
+        border: 1px solid #ddd;
+        padding: 0.5em;
+        text-align: left;
+    }
+
+    #mandatoryTable tr.selected {
+        background-color: #ffe0e0;
+        cursor: pointer;
+    }
+
+
+#trainingTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+    #trainingTable th {
+        background-color: #1f2c39;
+        color: white;
+        text-align: left;
+    }
+
+#trainingTable th,
+#trainingTable td {
+    padding: 0.75em;
+    border: 1px solid #ddd;
+    vertical-align: middle;
+}
+
+#trainingTable input[type="text"],
+#trainingTable input[type="datetime-local"] {
+    width: 100%;
+    padding: 0.4em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95em;
+    background-color: #fefefe;
+}
+
+.report-row td {
+    background-color: #eef4ff;
+}
+
+.report-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+    .report-table th,
+    .report-table td {
+        border: 1px solid #ccc;
+        padding: 8px;
+    }
+
+.checked-in-status {
+    color: green;
+    font-weight: bold;
+}
+
+.not-checked-in-status {
+    color: red;
+    font-weight: bold;
+}
+
+.late-checkin-status {
+    color: orange;
+    font-weight: bold;
+}
+
+@media (max-width: 768px) {
+    #trainingTable thead {
+        display: none;
+    }
+
+    #trainingTable, #trainingTable tbody, #trainingTable tr, #trainingTable td {
+        display: block;
+        width: 100%;
+    }
+
+    #trainingTable tr {
+        margin-bottom: 1.5em;
+        border-bottom: 2px solid #ccc;
+    }
+
+    #trainingTable td {
+        text-align: right;
+        padding-left: 50%;
+        position: relative;
+    }
+
+    #trainingTable td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 0;
+        width: 45%;
+        padding-left: 1em;
+        font-weight: bold;
+        text-align: left;
+        color: #555;
+    }
+}

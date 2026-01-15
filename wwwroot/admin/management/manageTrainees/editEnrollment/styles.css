@@ -1,0 +1,91 @@
+﻿.filters-container {
+    max-width: 700px;
+    margin: 2em auto;
+    text-align: center;
+}
+
+    .filters-container label {
+        display: block;
+        margin-bottom: 1em;
+        font-weight: bold;
+    }
+
+    .filters-container input,
+    .filters-container select {
+        padding: 0.5em;
+        margin-top: 0.25em;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-size: 1em;
+        width: 100%;
+        max-width: 300px;
+    }
+
+.filter-row {
+    display: flex;
+    justify-content: center;
+    gap: 1.5em;
+    flex-wrap: wrap;
+    margin-bottom: 1.5em;
+}
+
+.button-group {
+    display: flex;
+    justify-content: center;
+    gap: 1em;
+}
+
+
+    .button-group button {
+        padding: 0.6em 1.2em;
+        font-size: 1em;
+        background-color: #1f2c39;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+
+        .button-group button:hover {
+            background-color: #1a65c0;
+        }
+
+#TraineeTable {
+    margin: 2em auto;
+    border-collapse: collapse;
+    width: fit-content;
+}
+
+@media (max-width: 800px) {
+    #TraineeTable thead {
+        display: none;
+    }
+
+    #TraineeTable, #trainingTable tbody, #trainingTable tr, #trainingTable td {
+        display: block;
+        width: 100%;
+    }
+
+        #TraineeTable tr {
+            margin-bottom: 1.5em;
+            border-bottom: 2px solid #ccc;
+        }
+
+        #TraineeTable td {
+            text-align: right;
+            padding-left: 50%;
+            position: relative;
+        }
+
+            #TraineeTable td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 0;
+                width: 45%;
+                padding-left: 1em;
+                font-weight: bold;
+                text-align: left;
+                color: #555;
+            }
+}
