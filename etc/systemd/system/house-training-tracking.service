@@ -1,0 +1,45 @@
+[Unit]
+Description=House Training Tracking
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=%t/containers
+
+StartLimitIntervalSec=120
+StartLimitBurst=20
+
+[Service]
+SyslogIdentifier=house-training-tracking
+Environment=PODMAN_SYSTEMD_UNIT=%n
+Environment=VERSION=0.1
+
+ExecStartPre=mkdir -p /opt/ohr/data
+
+ExecStart=/usr/bin/podman run \
+        --cidfile=%t/%n.ctr-id \
+        --cgroups=no-conmon \
+        --rm \
+        --sdnotify=conmon \
+        -d \
+        --replace \
+        --tz=America/New_York \
+        --expose 8200 \
+        -e ASPNETCORE_ENVIRONMENT=Production \
+        --env-host \
+        --network=host \
+        -v /opt/ohr/data:/app/data:z \
+        --name "house-training-tracking" gitlab.lis.state.oh.us:5555/house-of-representatives/house-training-tracking:${VERSION}
+ExecStop=/usr/bin/podman stop \
+        --ignore -t 0 \
+        --cidfile=%t/%n.ctr-id
+ExecStopPost=/usr/bin/podman rm \
+        -f \
+        --ignore -t 0 \
+        --cidfile=%t/%n.ctr-id
+Type=notify
+NotifyAccess=all
+
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
