@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stream Schedule</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;600;700&family=Creepster&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: #020904;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .poster {
+    width: 1080px;
+    min-height: 1350px;
+    background: #030c06;
+    position: relative;
+    overflow: hidden;
+    padding: 48px 52px 40px;
+  }
+
+  /* Atmospheric bg layers */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(10, 80, 30, 0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 50% at 80% 85%, rgba(5, 120, 40, 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 30% at 50% 50%, rgba(0, 60, 15, 0.12) 0%, transparent 50%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(20, 100, 50, 0.1) 0%, transparent 50%);
+    z-index: 0;
+  }
+
+  .poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 70, 0.004) 2px,
+      rgba(0, 255, 70, 0.004) 4px
+    );
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .content { position: relative; z-index: 2; }
+
+  /* Top accent bar */
+  .accent-bar {
+    height: 4px;
+    background: linear-gradient(90deg, #0a3d1a, #1a7a35, #2dbb55, #1a7a35, #0a3d1a);
+    margin-bottom: 36px;
+    border-radius: 2px;
+    box-shadow: 0 0 24px rgba(30, 140, 70, 0.5), 0 0 60px rgba(10, 80, 30, 0.3);
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .live-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #0a3d1a, #1a6b30);
+    border: 1px solid rgba(45, 187, 85, 0.3);
+    color: #7dffaa;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 6px;
+    padding: 6px 28px 4px;
+    margin-bottom: 14px;
+    position: relative;
+    clip-path: polygon(4% 0%, 96% 0%, 100% 50%, 96% 100%, 4% 100%, 0% 50%);
+    text-shadow: 0 0 12px rgba(100, 255, 150, 0.4);
+  }
+
+  .title {
+    font-family: 'Creepster', cursive;
+    font-size: 72px;
+    color: #c8f5d8;
+    letter-spacing: 3px;
+    line-height: 1;
+    text-shadow:
+      0 0 40px rgba(30, 160, 80, 0.5),
+      0 0 80px rgba(10, 80, 30, 0.3),
+      0 2px 4px rgba(0,0,0,0.8);
+    margin-bottom: 4px;
+  }
+
+  .subtitle {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: rgba(150, 220, 170, 0.35);
+    letter-spacing: 10px;
+    margin-bottom: 6px;
+  }
+
+  .date-line {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: #2dbb55;
+    letter-spacing: 5px;
+    text-shadow: 0 0 20px rgba(30, 160, 70, 0.4);
+  }
+
+  /* Divider */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(30, 140, 70, 0.4), rgba(100, 255, 150, 0.1), rgba(30, 140, 70, 0.4), transparent);
+    margin: 24px 0 32px;
+  }
+
+  /* Weekly schedule grid */
+  .schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .day-card {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    align-items: stretch;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    min-height: 110px;
+  }
+
+  .day-label-block {
+    background: linear-gradient(160deg, #0a2e14 0%, #061a0c 100%);
+    border-left: 3px solid #1a7a35;
+    padding: 20px 20px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .day-label-block::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 10%;
+    height: 80%;
+    width: 1px;
+    background: linear-gradient(180deg, transparent, rgba(45, 187, 85, 0.3), transparent);
+  }
+
+  .day-name {
+    font-family: 'Creepster', cursive;
+    font-size: 38px;
+    color: #2dbb55;
+    letter-spacing: 2px;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba(30, 160, 70, 0.4);
+  }
+
+  .day-time {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 16px;
+    color: rgba(100, 200, 130, 0.5);
+    letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  .day-content {
+    background: linear-gradient(135deg, rgba(10, 40, 20, 0.6) 0%, rgba(5, 20, 10, 0.4) 100%);
+    border-top: 1px solid rgba(30, 100, 50, 0.2);
+    border-right: 1px solid rgba(30, 100, 50, 0.1);
+    border-bottom: 1px solid rgba(30, 100, 50, 0.15);
+    padding: 20px 28px 20px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .stream-title {
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #d4f5e2;
+    line-height: 1.1;
+    text-shadow: 0 0 15px rgba(30, 160, 80, 0.2);
+  }
+
+  .stream-detail {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(45, 187, 85, 0.55);
+    margin-top: 6px;
+  }
+
+  .stream-note {
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    color: rgba(150, 220, 170, 0.3);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Day number watermark */
+  .day-num {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: rgba(30, 140, 70, 0.06);
+    letter-spacing: 0;
+    pointer-events: none;
+  }
+
+  /* Special highlight for featured day */
+  .day-card.featured .day-label-block {
+    border-left-color: #4ddd80;
+    background: linear-gradient(160deg, #0d3d1c 0%, #082010 100%);
+  }
+
+  .day-card.featured .day-name {
+    color: #4ddd80;
+    text-shadow: 0 0 30px rgba(60, 200, 100, 0.5);
+  }
+
+  .day-card.featured .day-content {
+    background: linear-gradient(135deg, rgba(15, 55, 28, 0.7) 0%, rgba(8, 30, 15, 0.5) 100%);
+    border-top-color: rgba(50, 160, 80, 0.3);
+  }
+
+  /* Bottom section */
+  .bottom-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(30, 140, 70, 0.4), rgba(100, 255, 150, 0.1), rgba(30, 140, 70, 0.4), transparent);
+    margin: 36px 0 24px;
+  }
+
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .handle {
+    font-family: 'Creepster', cursive;
+    font-size: 30px;
+    color: rgba(150, 220, 170, 0.45);
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px rgba(30, 140, 70, 0.2);
+  }
+
+  .cta {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 4px;
+    color: rgba(45, 187, 85, 0.5);
+  }
+
+  /* Corner marks */
+  .corner-mark {
+    position: absolute;
+    font-size: 90px;
+    opacity: 0.04;
+    color: #2dbb55;
+    z-index: 0;
+    font-family: 'Creepster', cursive;
+  }
+  .corner-mark.tl { top: 20px; left: 30px; }
+  .corner-mark.br { bottom: 20px; right: 30px; transform: rotate(180deg); }
+
+  /* Noise overlay */
+  .noise {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0.3;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* Fog wisps */
+  .fog {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 120% 20% at 50% 100%, rgba(5, 60, 20, 0.25) 0%, transparent 60%),
+      radial-gradient(ellipse 80% 15% at 50% 0%, rgba(5, 40, 15, 0.2) 0%, transparent 50%);
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="corner-mark tl">☠</div>
+  <div class="corner-mark br">☠</div>
+  <div class="fog"></div>
+  <div class="noise"></div>
+
+  <div class="content">
+    <div class="accent-bar"></div>
+
+    <div class="header">
+      <div class="live-badge">April 6th through April 12th</div>
+      <div class="title">OuroboredUs</div>
+      <div class="subtitle">Weekly Schedule</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="schedule">
+
+      <div class="day-card">
+        <div class="day-label-block">
+          <div class="day-name">Monday</div>
+          <div class="day-time">TBD</div>
+        </div>
+        <div class="day-content">
+          <div class="stream-title">Game Title Here</div>
+          <div class="stream-detail">Stream Type · Duration</div>
+          <div class="stream-note">any extra notes here</div>
+        </div>
+        <div class="day-num">01</div>
+      </div>
+
+      <div class="day-card featured">
+        <div class="day-label-block">
+          <div class="day-name">Wednesday</div>
+          <div class="day-time">TBD</div>
+        </div>
+        <div class="day-content">
+          <div class="stream-title">Game Title Here</div>
+          <div class="stream-detail">Stream Type · Duration</div>
+          <div class="stream-note">any extra notes here</div>
+        </div>
+        <div class="day-num">02</div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-label-block">
+          <div class="day-name">Friday</div>
+          <div class="day-time">TBD</div>
+        </div>
+        <div class="day-content">
+          <div class="stream-title">Game Title Here</div>
+          <div class="stream-detail">Stream Type · Duration</div>
+          <div class="stream-note">any extra notes here</div>
+        </div>
+        <div class="day-num">03</div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-label-block">
+          <div class="day-name">Saturday</div>
+          <div class="day-time">TBD</div>
+        </div>
+        <div class="day-content">
+          <div class="stream-title">Game Title Here</div>
+          <div class="stream-detail">Stream Type · Duration</div>
+          <div class="stream-note">any extra notes here</div>
+        </div>
+        <div class="day-num">04</div>
+      </div>
+
+    </div>
+
+    <div class="bottom-divider"></div>
+
+    <div class="footer">
+      <div class="handle">OuroboredUs</div>
+      <div class="cta">Twitch · Follow for Alerts ▸</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
